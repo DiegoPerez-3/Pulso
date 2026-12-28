@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "workspace-window",
+  "description": "Eventos de la ventana y cierre después de guardar.",
+  "windows": ["main", "recording_overlay"],
+  "permissions": ["core:event:default", "core:window:allow-destroy"]
+}

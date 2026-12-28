@@ -1,0 +1,642 @@
+.secondary {
+  color: var(--text);
+  min-width: 0;
+}
+.due-section { container: agenda / inline-size; }
+.due-agenda-layout:not([hidden]) {
+  display: grid;
+  grid-template-areas: 'calendar';
+}
+.due-agenda-layout:has(.due-notices):not([hidden]) {
+  grid-template-areas: 'notices' 'calendar';
+  gap: 20px;
+}
+.due-workspace { grid-area: calendar; }
+@container agenda (max-width: 969px) {
+  .due-notices .due-notice-list {
+    grid-auto-rows: minmax(70px, auto);
+    max-height: 140px;
+    scroll-snap-type: y proximity;
+  }
+  .due-notices .due-notice-list button { scroll-snap-align: start; }
+}
+@container agenda (min-width: 970px) {
+  .due-agenda-layout:has(.due-notices):not([hidden]) {
+    grid-template-columns: minmax(0, 1fr) clamp(190px, 20cqi, 275px);
+    grid-template-areas: 'calendar notices';
+    column-gap: clamp(22px, 2.5cqi, 38px);
+  }
+  .due-notices .due-notice-list {
+    display: block;
+    max-height: min(70dvh, 650px);
+    margin-top: 9px;
+  }
+  .due-notice-list button { width: 100%; min-height: 70px; }
+}
+:where(.secondary) button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.secondary button:focus-visible,
+.secondary summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.due-toolbar,
+.due-pagination,
+.due-arrows,
+.due-layout,
+.due-filters,
+.fin-section-title {
+  display: flex;
+  align-items: center;
+}
+.due-toolbar {
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.due-toolbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.secondary h2 {
+  font-size: clamp(17px, 1.6vw, 21px);
+  color: var(--text);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.due-pagination {
+  gap: 10px;
+}
+.due-pagination h2 {
+  width: 9.45em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  margin-right: 5px;
+  font-size: clamp(20px, 2.2cqi, 31px);
+  font-weight: 500;
+}
+.due-arrows {
+  gap: 2px;
+}
+.due-arrows button,
+.due-today {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  background: transparent;
+  color: var(--icon);
+  border: 0;
+  border-radius: 6px;
+}
+.due-arrows button:enabled:is(:hover, :focus-visible),
+.due-today:enabled:is(:hover, :focus-visible) { color: var(--bright); }
+.due-today {
+  padding: 2px 10px;
+  font-size: 12px;
+}
+.due-layout {
+  --mark-radius: 16px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.due-layout button,
+.due-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 0;
+  border-radius: 5px;
+  color: var(--muted);
+  background: transparent;
+}
+.due-layout button {
+  padding: 5px 11px;
+  border-radius: 16px;
+}
+.due-layout.selection-group::before {
+  background: var(--raised);
+}
+.due-layout button[aria-pressed='true'] {
+  color: var(--text);
+}
+.due-filters {
+  gap: 5px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+}
+.due-filters button {
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-weight: 550;
+}
+.due-filters button[aria-pressed='true'] {
+  color: var(--text);
+  background: var(--raised);
+}
+@container agenda (max-width: 380px) {
+  .due-pagination { width: 100%; gap: 5px; }
+  .due-pagination h2 {
+    flex: 1;
+    width: auto;
+    margin-right: 0;
+    font-size: clamp(15px, 5.6cqi, 20px);
+  }
+  .due-today { padding-inline: 6px; }
+  .due-toolbar { gap: 10px; }
+}
+@container agenda (max-width: 295px) {
+  .due-toolbar-actions { gap: 6px; }
+  .due-layout button { gap: 4px; padding-inline: 7px; }
+  .due-toolbar-actions .button { padding-inline: 9px; }
+}
+.due-domain {
+  --event-color: var(--ice);
+}
+.due-delivery { --event-color: var(--violet); }
+.due-payment {
+  --event-color: var(--warn);
+}
+.due-reminder {
+  --event-color: var(--overdue);
+}
+.due-subscription {
+  --event-color: var(--success);
+}
+.due-dot {
+  flex: 0 0 6px;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--event-color);
+}
+.due-dot.due-payment,
+.due-payment .due-dot {
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+.due-dot.due-subscription,
+.due-subscription .due-dot {
+  border-radius: 1px;
+}
+.due-calendar {
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  table-layout: fixed;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.due-calendar th {
+  height: 35px;
+  color: var(--muted);
+  padding: 5px 10px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 11px;
+  border-bottom: 1px solid var(--line);
+  background: var(--raised);
+}
+.due-calendar th:first-child { border-start-start-radius: 11px; }
+.due-calendar th:last-child { border-start-end-radius: 11px; }
+.due-calendar tr:last-child td:first-child { border-end-start-radius: 11px; }
+.due-calendar tr:last-child td:last-child { border-end-end-radius: 11px; }
+.due-calendar td {
+  height: clamp(76px, 9.3vh, 103px);
+  vertical-align: top;
+  padding: 4px;
+  border-inline-end: 1px solid var(--line);
+  border-block-end: 1px solid var(--line);
+  background: var(--surface);
+}
+.due-calendar td:last-child { border-inline-end: 0; }
+.due-calendar tr:last-child td { border-block-end: 0; }
+.due-calendar td:has(.due-day[aria-current='date']) {
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+.due-calendar td.due-outside {
+  background: transparent;
+  color: var(--faint);
+}
+.due-day-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.due-day-add {
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  background: #ffffff0e;
+  border-radius: 6px;
+  color: var(--icon);
+  padding: 0;
+}
+.due-day-add:is(:hover, :focus-visible) { background: #ffffff21; color: var(--bright); }
+@media (hover: hover) and (pointer: fine) {
+  .due-day-add { opacity: 0; }
+  .due-calendar td:is(:hover, :focus-within) .due-day-add { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .due-calendar .due-day-add { transition: opacity 145ms, background-color 145ms, color 145ms; }
+}
+@container agenda (max-width: 390px) {
+  .due-day-actions { flex-wrap: wrap; }
+  .due-day-actions .due-day, .due-day-actions .due-day-add { min-width: 0; padding: 0; width: 50%; }
+  .due-day-actions .due-day { font-size: 10px; height: 19px; }
+  .due-day-actions .due-day-add svg { width: 12px; }
+}
+.due-day {
+  display: inline-grid;
+  place-items: center;
+  min-width: 23px;
+  height: 23px;
+  padding: 1px 4px;
+  border: 0;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 500;
+  background: transparent;
+}
+.due-day[aria-current='date'] {
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+.due-chip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  border: 0;
+  border-radius: 5px;
+  margin: 3px 0;
+  color: var(--event-color);
+  background: color-mix(in srgb, var(--event-color) 9%, transparent);
+  font-size: 11px;
+  text-align: left;
+}
+.due-chip span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.due-chip b { font-weight:600; font-variant-numeric:tabular-nums; }
+.due-section .due-schedule { color:var(--ice); font-variant-numeric:tabular-nums; }
+.due-notice-text small { font-variant-numeric:tabular-nums; }
+.due-chip .due-dot {
+  width: 4px;
+  height: 4px;
+  flex-basis: 4px;
+}
+.due-overflow {
+  font-size: 11px;
+  display: block;
+  width: 100%;
+  min-height: 20px;
+  text-align: left;
+  background: none;
+  padding: 1px 4px;
+  border-radius: 4px;
+  border: 0;
+  color: var(--muted);
+}
+.due-calendar td[data-related] {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--event-color) 72%, transparent);
+}
+.due-calendar td[data-related] .due-overflow {
+  background: color-mix(in srgb, var(--event-color) 14%, transparent);
+  color: var(--event-color);
+}
+.due-workspace .due-chip[data-related],
+.due-workspace .due-event-row[data-related] {
+  background: color-mix(in srgb, var(--event-color) 19%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--event-color) 55%, transparent);
+}
+.due-event-row[data-related] { border-radius: var(--r-control); }
+.due-calendar .due-chip:focus-visible { outline-color: var(--event-color); outline-offset: 0; }
+.due-calendar .due-overflow:focus-visible { color: var(--text); outline-offset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .due-calendar td,
+  .due-calendar button,
+  .due-event-row,
+  .due-notices button,
+  .due-toolbar button:not(.button),
+  .due-filters button {
+    transition: background-color 140ms, color 140ms, box-shadow 150ms, scale 110ms var(--ease);
+  }
+  .due-chip:active { scale: .975; }
+  button.due-day:active, .due-overflow:active,
+  .due-arrows button:active, .due-today:active { scale: .93; }
+  .due-notices button > svg, .due-event-row > svg:last-child {
+    transition: transform 160ms var(--ease), color 140ms;
+  }
+  @media (hover: hover) {
+    .due-notices button:hover > svg, .due-event-row:hover > svg:last-child {
+      transform: translateX(2px);
+      color: var(--text);
+    }
+  }
+}
+.due-list {
+  border-top: 1px solid var(--line);
+}
+.due-list-day {
+  display: grid;
+  grid-template-columns: minmax(118px, 20%) 1fr;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.due-list-day h3 {
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 500;
+  margin: 19px 0 0;
+}
+.due-event-row,
+.fin-entry {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 13px;
+  padding: 14px var(--list-row-inset);
+  border: 0;
+  text-align: left;
+  color: var(--muted);
+  background: transparent;
+}
+.due-event-row + .due-event-row,
+.fin-entry + .fin-entry {
+  border-top: 1px solid var(--rule);
+}
+.due-type-icon {
+  color: var(--event-color);
+}
+.due-event-name,
+.fin-entry-title {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+.due-event-name strong,
+.fin-entry-title strong {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.due-event-name small,
+.fin-entry-title small,
+.due-row-kind,
+.fin-entry time,
+.fin-section-title span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.due-row-price {
+  white-space: nowrap;
+  color: var(--text);
+  font-size: 13px;
+}
+.due-no-events {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.dialog .due-row-kind {
+  display: none;
+}
+.fin-balance {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 16px;
+}
+.fin-caption {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.fin-balance > strong {
+  font-size: clamp(37px, 5vw, 62px);
+  font-variant-numeric: tabular-nums;
+  font-weight: 530;
+  line-height: 1.05;
+  letter-spacing: -0.065em;
+  color: var(--text);
+}
+.fin-balance-detail {
+  font-size: 13px;
+  color: var(--muted);
+}
+.fin-expense-detail {
+  margin-bottom: 28px;
+  font-size: 12px;
+}
+.fin-expense-detail summary {
+  display: inline-flex;
+  color: var(--accent);
+  cursor: pointer;
+  align-items: center;
+  gap: 5px;
+  list-style-type: none;
+  min-height: 28px;
+}
+.fin-expense-detail summary::-webkit-details-marker {
+  display: none;
+}
+.fin-expense-detail[open] summary svg {
+  transform: rotate(180deg);
+}
+.fin-expenses {
+  max-width: 680px;
+  padding-top: 8px;
+}
+.fin-expense-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.fin-expense-row span {
+  display: grid;
+  gap: 3px;
+}
+.fin-expense-row span:last-child {
+  text-align: right;
+}
+.fin-expense-row small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.fin-section-title {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.fin-month {
+  display: flex;
+  gap: clamp(40px, 9vw, 135px);
+  padding: 3px 0 24px;
+}
+.fin-month > div {
+  display: grid;
+  gap: 6px;
+}
+.fin-month strong {
+  font-weight: 530;
+  font-size: 27px;
+  letter-spacing: -0.045em;
+}
+.fin-flow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.fin-month > div:first-child svg,
+.fin-income {
+  color: var(--success);
+}
+.fin-entry {
+  padding: 12px var(--list-row-inset);
+}
+.fin-entry-icon {
+  color: var(--muted);
+}
+.fin-entry-icon.fin-income {
+  color: var(--success);
+}
+.fin-entry time {
+  min-width: 100px;
+}
+.fin-entry-amount {
+  min-width: 110px;
+  text-align: right;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.fin-entry-amount.fin-income {
+  color: var(--success);
+}
+.fin-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .due-arrows button:hover,
+  .due-today:hover,
+  .due-event-row:hover,
+  .due-filters button:not([aria-pressed='true']):hover,
+  .due-day:not([aria-current]):is(button):hover {
+    background: var(--hover);
+  }
+  .due-chip:hover {
+    background: color-mix(in srgb, var(--event-color) 16%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--event-color) 32%, transparent);
+  }
+  .due-overflow:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+  .fin-expense-detail summary:hover {
+    text-decoration: underline;
+  }
+}
+@media (max-width: 720px) {
+  .due-filters {
+    padding: 12px 0;
+    gap: 2px;
+  }
+  .due-filters button {
+    padding: 5px 6px;
+  }
+  .due-calendar td {
+    height: 75px;
+    padding: 2px;
+  }
+  .due-chip {
+    padding: 2px;
+  }
+  .due-list-day {
+    display: block;
+  }
+  .due-row-kind {
+    display: none;
+  }
+  .due-list-day h3 {
+    margin: 12px 0 0;
+    font-size: 12px;
+  }
+  .fin-entry {
+    gap: 9px;
+  }
+  .fin-entry time {
+    min-width: 0;
+    font-size: 11px;
+  }
+  .fin-entry-amount {
+    min-width: 85px;
+  }
+}
+@media (max-width: 480px) {
+  .due-chip {
+    font-size: 9px;
+  }
+  .due-chip .due-dot {
+    display: none;
+  }
+  .due-overflow {
+    padding: 0 1px;
+    font-size: 9px;
+  }
+  .due-calendar th {
+    padding: 3px;
+  }
+  .due-event-row {
+    gap: 8px;
+  }
+  .fin-month {
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .fin-entry {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 2px 10px;
+  }
+  .fin-entry-icon {
+    grid-row: 1 / 3;
+  }
+  .fin-entry-title {
+    grid-row: 1 / 3;
+  }
+  .fin-entry time {
+    text-align: right;
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .fin-entry-amount {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}

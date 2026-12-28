@@ -1,0 +1,29 @@
+.pa-integrations .ps-provider { margin: 6px 0 8px; color:var(--faint); }
+.pa-integration .ih-entry .ps-service-icon { margin-inline:8px; }
+.ps-service-icon { flex:none; color:var(--icon); }
+.pa-integration-toggle.ps-row { padding-block:12px; gap:12px; min-height:64px; }
+.pa-integration-toggle span small { display:block; margin:2px 0 0; font-size:12px; }
+.pa-integration-toggle [data-paused=true] { color:var(--warn); }
+.ps-service-account,.ps-privacy summary { display:flex; gap:10px; align-items:center; color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
+.ps-service-account { margin:0 0 10px; }
+.pa-integration-controls .pa-buttons { justify-content:space-between; }
+.ps-privacy { border-top:1px solid var(--rule); margin-top:8px; padding-top:14px; }
+.ps-privacy summary { cursor:pointer; font-size:12.5px; }
+.ps-privacy summary:hover { color:var(--bright); }
+.ps-privacy[open] summary svg:last-child { transform:rotate(90deg); }
+.ps-privacy p { padding:7px 0; }
+.pa-integrations [role=status] { padding:8px 0; }
+.pa-resource-picker {display:grid;gap:9px;margin:0;padding:0;min-width:0;border:none}
+.pa-resource-picker legend, .pa-mail-preview dt { color: var(--muted); font-weight: 600; font-size: .78rem; }
+.pa-resource-options { max-height: min(24dvh, 10rem); overflow-y: auto; overscroll-behavior: contain; }
+.pa-settings .pa-resource-choice { display: flex; flex-direction: row; gap: .55rem; align-items: center; min-height: 2.15rem; padding-inline:var(--compact-row-inset); border-radius:0; overflow-wrap: anywhere; cursor: pointer; }
+.pa-resource-choice input { accent-color: var(--accent); flex: none; }
+.pa-selected-resources small { color: var(--muted); }
+.pa-mail-preview { margin-block: .45rem; }
+.pa-mail-preview dl { margin: 0; }
+.pa-mail-preview dl > div { display: grid; grid-template-columns: minmax(3.6rem,auto) minmax(0,1fr); gap: .55rem; padding: .2rem 0; }
+.pa-mail-preview dd { margin: 0; overflow-wrap: anywhere; }
+.pa-mail-preview .pa-mail-body { margin-block: .45rem; padding: .55rem .65rem; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); background: var(--surface); }
+.pa-google-links { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .45rem; }
+.pa-resource-choice:has(:focus-visible) { background: var(--raised); }
+@media (hover: hover) { .pa-resource-choice:hover { background: var(--raised); } }

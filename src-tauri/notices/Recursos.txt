@@ -1,0 +1,16 @@
+Pulso · Recursos y componentes opcionales
+
+Los cinco íconos de navegación son dibujos SVG propios de Pulso y se distribuyen con el código bajo MIT. El texto se encuentra en Pulso.txt.
+
+La marca, los íconos de aplicación, la imagen del asistente y los sonidos fueron generados con ChatGPT a pedido del autor de Pulso. La distribución de estos recursos con la aplicación no concede derechos sobre la marca.
+
+Inter · https://rsms.me/inter/ · SIL Open Font License 1.1 (Inter.txt).
+Lucide y Feather · https://lucide.dev/license · ISC y MIT (Lucide.txt).
+
+Gmail, Google Calendar y Google Drive son nombres de servicios de Google. Los símbolos de correo, calendario y carpeta pertenecen a Lucide. La conexión requiere autorización de cada usuario.
+
+El dictado local es opcional. El motor nativo y el modelo se obtienen por separado.
+Modelo original de NVIDIA · https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+Conversión GGUF de Handy · https://huggingface.co/handy-computer/parakeet-tdt-0.6b-v3-gguf
+Archivo Q8_0 descargado sin cambios por Pulso · CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/

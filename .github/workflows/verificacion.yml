@@ -1,0 +1,51 @@
+name: Verificación de Pulso
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    env:
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Comprobar el control de privacidad
+        run: python -B scripts/test_auditar_publicacion.py
+      - name: Revisar el historial y el contenido del clon
+        run: python -B scripts/auditar_publicacion.py
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm run build:pulso
+      - name: Validar la importación con la planilla ficticia
+        run: node --experimental-strip-types --test scripts/verificar_planilla.test.mjs
+      - run: rustup component add rustfmt
+      - run: cargo fmt --manifest-path src-tauri/Cargo.toml --all -- --check
+      - name: Probar el núcleo sin el motor opcional de dictado
+        run: cargo test --manifest-path src-tauri/Cargo.toml --locked -- --skip voice::ffi::tests
+      - name: Compilar el auxiliar local de Finanzas
+        run: cargo build --manifest-path src-tauri/Cargo.toml --locked --example finance-preview
+      - name: Probar la demo con Edge
+        run: ./scripts/verificar_demo.ps1
+      - name: Comprobar que las pruebas conservan el clon limpio
+        run: |
+          if (git status --porcelain --untracked-files=all) { throw 'Hay cambios al terminar las pruebas.' }
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -1,0 +1,56 @@
+.pa-home-reply { min-width: 0; text-align: start; }
+.pa-reply-viewport { line-height: 1.55; }
+.pa-reply-viewport[data-expanded="false"] {
+  max-block-size: 3lh;
+  overflow: clip;
+}
+.pa-reply-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  margin-top: .35rem;
+}
+.pa-reply-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.pa-rich-reply {
+  display: flow-root;
+  min-width: 0;
+  font-weight: 400;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.pa-rich-reply :is(p, ul, ol, blockquote, pre, h1, h2, h3, h4, h5, h6) { margin: 0; }
+.pa-rich-reply > :not(:first-child) { margin-block-start: .5em; }
+.pa-rich-reply p { white-space: pre-line; }
+.pa-rich-reply strong { font-weight: 680; }
+.pa-rich-reply :is(ul, ol) { padding-inline-start: 1.45em; }
+.pa-rich-reply ul { list-style: disc outside; }
+.pa-rich-reply ol { list-style: decimal outside; }
+.pa-rich-reply li + li, .pa-rich-reply li > :is(ul, ol) { margin-block-start: .2em; }
+.pa-rich-reply :is(h1, h2, h3, h4, h5, h6) { font-size: 1.05em; font-weight: 650; }
+.pa-rich-reply pre { white-space: pre-wrap; }
+.pa-source-name {
+  display: inline;
+  max-width: 100%;
+  text-align: inherit;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.pa-source-name svg { margin-inline-start: 2px; vertical-align: text-top; color: var(--muted); }
+.pa-source-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: 0.4em;
+  padding-inline: 0.2em;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  user-select: none;
+}
+:is(.pa-source-name, .pa-source-view):is(:hover, :focus-visible) {
+  color: var(--bright);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

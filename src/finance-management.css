@@ -1,0 +1,55 @@
+.project-work,.pro-column { display:grid; min-width:0; gap:32px; }
+.project-finance { border-top:1px solid var(--line); padding-top:14px; }
+.project-finance .finance-section { border:0; padding-top:10px; }
+.project-economy dl,.pro-allocation dl { display:grid; margin:0 0 15px; gap:10px; font-variant-numeric:tabular-nums; }
+.project-economy dl > div,.pro-allocation dl > div,.pro-balance,.pro-filters { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; }
+:is(.project-economy,.pro-allocation) dt,.pro-sums dt { color:var(--muted); font-size:13px; }
+:is(.project-economy,.pro-allocation) dd { margin:0; font-size:14px; }
+.project-economy dl:first-of-type > div:last-child { border-top:1px solid var(--rule); padding-top:13px; }
+.project-economy dl:first-of-type > div:last-child dd { font-size:22px; letter-spacing:-.035em; }
+.project-economy > .text-link { margin-top:14px; }
+.pro-balance { width:100%; padding:12px var(--list-row-inset); font-size:13px; border-bottom:1px solid var(--rule); text-align:left; font-variant-numeric:tabular-nums; align-items:center; overflow-wrap:anywhere; }
+.pro-balance small { color:var(--finance-secondary, var(--muted)); font-size:12px; display:block; line-height:1.6; }
+.pro-balance strong { font-weight:540; }
+.pro-balance > span { max-width:100%; }
+.pro-balance > input { max-width:108px; }
+.pro-filters > .select-trigger { max-width:100%; }
+@container ledger-section (max-width:370px) { .pro-filters > .select-trigger { width:100%; } }
+.pro-column time[data-late=true] { color:var(--overdue); }
+.pro-column .finance-note, .pro-layout .finance-side .finance-note, .project-economy .finance-note { margin-block: 6px 13px; }
+.pro-layout .pro-column { gap: 22px; }
+.pro-layout .pro-balance { min-height: 49px; }
+.finance-page .pro-layout .pro-sums {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 18px;
+  margin: 18px 0 11px;
+  padding: 19px 20px;
+  border-radius: 13px;
+}
+.pro-sums > div + div { border-left: 1px solid var(--finance-edge); padding-left: 22px; }
+.pro-sums dd { font-size: clamp(22px,4.5cqi,34px); margin: 5px 0 0; letter-spacing: -.043em; overflow-wrap: anywhere; }
+@container ledger-section (max-width: 480px) {
+  .finance-page .pro-layout .pro-sums { grid-template-columns: 1fr; gap: 10px; }
+  .pro-sums > div + div { border: 0; border-top: 1px solid var(--finance-edge); padding: 10px 0 0; }
+}
+.pro-choices { max-height:210px; overflow:auto; }
+.pro-person { display:grid; grid-template-columns:minmax(0,1fr) minmax(82px,26%) 30px; gap:8px; align-items:end; }
+.professional-form fieldset { margin:0; padding:0; display:grid; gap:15px; min-width:0; border:none; }
+.professional-form fieldset > * { min-width:0; margin:0; }
+.professional-form label:not(.account-check) { display:grid; min-width:0; gap:6px; font-size:12px; color:var(--muted); }
+.professional-form input:not([type=checkbox]) { min-width:0; width:100%; background:var(--bg); padding:9px 12px; border:1px solid var(--line); color:var(--text); border-radius:var(--r-control); font-size:14px; margin:0; }
+.professional-form fieldset > .text-link { justify-self:start; }
+.pro-layout .finance-history { margin-top:12px; }
+.pro-layout .pro-allocation { margin-block: 3px; }
+.pro-layout .pro-allocation > summary { min-height: 49px; }
+.pro-layout .finance-history > summary { padding:10px var(--list-row-inset); }
+.pro-allocation dl > div, .project-economy dl > div { padding-inline:var(--list-row-inset); }
+.pro-allocation .text-link { margin: 0 var(--list-row-inset) 10px; }
+@container finance (min-width:860px) { .finance-ledger.pro-layout { grid-template-columns:minmax(0,1.68fr) minmax(310px,1fr); } }
+@media (hover:hover) and (pointer:fine) { button.pro-balance:hover { background-color:var(--hover); } }
+@media (prefers-reduced-motion:no-preference) {
+ button.pro-balance { transition:background-color 140ms; }
+ .pro-allocation[open] dl, .professional-form .pro-person, .pro-choices .pro-balance > input { animation: pro-enter 160ms var(--ease) both; }
+ @keyframes pro-enter { from { opacity:0;transform:translateY(4px); } }
+}

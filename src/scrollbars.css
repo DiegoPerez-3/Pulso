@@ -1,0 +1,101 @@
+/* Radix injects a rule that hides its viewport scrollbar. Target the real
+   scrolling element with enough specificity to keep the thumb available. */
+:is(
+  .workspace,
+  .dialog,
+  .dialog textarea,
+  .palette-results,
+  .palette-capture,
+  .ps-content,
+  .ph-pending-scroll,
+  .pa-history-results,
+  .pa-context-results,
+  .pa-extra-screens,
+  .pf-panel > .pa-chat,
+  .pa-task-search > div,
+  .pa-task-row textarea,
+  .pa-resource-options,
+  .wk-menu,
+  .pa-transcript,
+  .pa-composer textarea,
+  .select-viewport[data-radix-select-viewport]
+) {
+  --scroll-thumb: color-mix(in srgb, var(--faint) 76%, var(--bg));
+  --scroll-thumb-hover: var(--muted);
+  --scroll-thumb-active: var(--accent);
+  scrollbar-color: var(--scroll-thumb) transparent;
+  scrollbar-width: thin;
+
+  @supports selector(::-webkit-scrollbar) {
+    /* In WebView2 non-auto standard values disable pseudo-element styles. */
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+
+    &::-webkit-scrollbar {
+      display: block;
+      width: 8px;
+      height: 8px;
+    }
+    &::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    &::-webkit-scrollbar-track,
+    &::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+      min-height: 24px;
+      min-width: 24px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--scroll-thumb) padding-box;
+    }
+    @media (hover: hover) {
+      &::-webkit-scrollbar-thumb:hover {
+        background-color: var(--scroll-thumb-hover);
+      }
+    }
+    &::-webkit-scrollbar-thumb:active {
+      background-color: var(--scroll-thumb-active);
+    }
+  }
+
+  @media (forced-colors: active) {
+    --scroll-thumb: ButtonText;
+    --scroll-thumb-hover: Highlight;
+    --scroll-thumb-active: Highlight;
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+
+    &::-webkit-scrollbar {
+      width: auto;
+      height: auto;
+    }
+    &::-webkit-scrollbar-thumb {
+      /* Use the Windows palette even when the browser forces backgrounds to Canvas. */
+      forced-color-adjust: none;
+      border-color: Canvas;
+    }
+  }
+}
+
+.workspace {
+  scrollbar-gutter: stable;
+}
+
+/* Balance the scrollbar so Halo stays centered in the window. */
+.workspace:has(.pulse-home) {
+  scrollbar-gutter: stable both-edges;
+}
+
+.dialog,
+.select-viewport {
+  scrollbar-gutter: stable;
+}
+
+.wk-menu {
+  max-block-size: calc(100dvh - 32px);
+  overflow-y: auto;
+}

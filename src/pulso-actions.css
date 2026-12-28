@@ -1,0 +1,274 @@
+.pa-changes {
+  margin-inline: .2rem;
+  font-size: .82rem;
+  line-height: 1.5;
+  container-type: inline-size;
+}
+.pa-changes > summary {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 36px;
+  padding-block: .35rem;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 550;
+}
+.pa-changes > summary svg { flex: none; color: var(--muted); }
+.pa-changes[open] > summary svg { transform: rotate(180deg); }
+.pa-changes > summary span { flex: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pa-changes > summary small {
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.pa-changes > summary:is(:hover, :focus-visible) { color: var(--bright); }
+.pa-changes > .pa-changes { margin: 0; border-top: 1px solid var(--line); }
+.pa-changes > .pa-changes > summary span { flex: 1; min-width: 0; }
+.pa-changes > .pa-changes > summary small { max-width: 54%; text-align: right; }
+@container (max-width: 280px) {
+  .pa-changes > summary { display: grid; grid-template-columns: auto 1fr; row-gap: 0; }
+  .pa-changes > summary small { grid-column: 2; }
+  .pa-changes > .pa-changes > summary { display: flex; }
+}
+.pa-changes .pa-comparison { margin-inline: 0; }
+.pa-changes .pa-comparison button { padding-block: .4rem; }
+.pa-changes .pa-comparison > div:first-child .text-link { width: 32px; justify-content: center; }
+.pa-changes .pa-comparison > div:first-child .text-link span { display: none; }
+.pa-changes .pa-changes .pa-comparison { margin-left: .8rem; border: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .pa-changes > summary svg { transition: transform 160ms var(--ease); }
+}
+.pa-comparison {
+  border-top: 1px solid var(--line);
+  margin-inline: 0.2rem;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.pa-comparison > div:first-child,
+.pa-comparison button,
+.pa-task-destination > button:not(.select-trigger),
+.pa-list-tasks:not([hidden]),
+.pa-task-group button {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.pa-comparison > div:first-child {
+  justify-content: space-between;
+}
+.pa-comparison button {
+  padding-block: 0.7rem;
+  font-size: inherit;
+}
+.pa-comparison [aria-expanded] {
+  font-weight: 600;
+  text-align: start;
+}
+.pa-comparison [aria-expanded] span,
+.pa-task-destination > button:not(.select-trigger) span {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.pa-comparison [aria-expanded] span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.pa-comparison button svg,
+.pa-comparison .text-link,
+.pa-task-group button svg {
+  flex: none;
+}
+.pa-comparison button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.pa-comparison [aria-expanded]:hover {
+  color: var(--accent);
+}
+.pa-comparison > div + div {
+  padding: 0 0 0.85rem 1.2rem;
+}
+.pa-comparison dl {
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.pa-comparison dl > div {
+  display: grid;
+  grid-template-columns: min(36%, 7rem) minmax(0, 1fr);
+  gap: 0.5rem;
+}
+.pa-comparison dd {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.pa-comparison dt,
+.pa-comparison dd span,
+.pa-comparison small {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.pa-comparison mark {
+  color: inherit;
+  border-radius: 3px;
+  background: light-dark(#d2f2e5, #21473c);
+}
+.pa-comparison [data-version='2'] mark {
+  background: light-dark(#d8eaff, #253f5f);
+}
+.pa-list-tasks {
+  font-size: 0.8rem;
+  padding: 0.15rem 0;
+  user-select: none;
+}
+.pa-task-editor {
+  min-inline-size: 0;
+  width: 100%;
+  border: 0;
+  margin: 0.4rem 0;
+  padding: 0;
+  font: inherit;
+  color: var(--text);
+}
+.pa-task-row {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.45rem;
+  border-radius: 6px;
+  padding-inline: 0.25rem;
+}
+.pa-task-row input {
+  width: 16px;
+  height: 16px;
+  margin: 0.65rem auto;
+  accent-color: var(--text);
+  cursor: pointer;
+}
+.pa-task-row textarea {
+  width: 100%;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  padding: 0.45rem;
+  field-sizing: content;
+  min-height: 1lh;
+  max-height: 8lh;
+  resize: none;
+  border: 0;
+}
+.pa-task-row:has(textarea[aria-invalid='true']) {
+  --active-line: var(--overdue);
+  box-shadow: inset 0 0 0 1px var(--overdue);
+}
+.pa-task-row:not(:has(:checked)) textarea {
+  color: var(--muted);
+}
+.pa-task-destination,
+.pa-task-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+.pa-task-destination button:not(.select-trigger) {
+  font-size: 0.82rem;
+  border-radius: 6px;
+  padding: 0.35rem;
+  text-align: left;
+  max-width: 100%;
+}
+.pa-task-destination .select-trigger[data-variant='filter'] {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 32px;
+  padding-block: 5px;
+}
+.pa-task-destination button:not(.select-trigger):is(:hover, [aria-pressed='true']) {
+  background: var(--hover);
+}
+.pa-task-search {
+  width: 100%;
+  min-width: 0;
+}
+.pa-task-search .search-field {
+  width: 100%;
+  margin-bottom: 0.35rem;
+}
+.pa-task-search input {
+  color: var(--text);
+}
+.pa-task-search > div {
+  overflow-y: auto;
+  max-height: 8.5rem;
+}
+.pa-task-search button {
+  display: block;
+  width: 100%;
+  color: inherit;
+  background: transparent;
+  border: 0;
+}
+.pa-task-footer {
+  justify-content: flex-end;
+}
+.pa-task-footer .button {
+  min-height: 2rem;
+  font-size: 0.82rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 2rem;
+}
+.pa-task-editor [role='alert'],
+.pa-comparison [role='alert'] {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.pa-entry .pa-task-group {
+  border-top: 1px solid var(--line);
+  margin-top: 0.4rem;
+  padding-block: 0.5rem;
+}
+.pa-entry .pa-task-group summary {
+  font-weight: 550;
+  color: var(--text);
+}
+.pa-task-group button {
+  text-align: left;
+  margin-top: 0.45rem;
+}
+.pa-message-actions:has(.pa-add-quote) {
+  flex-wrap: wrap;
+}
+
+.pa-list-tasks[hidden],
+.pa-rich-reply :is(ol, ul)[hidden] {
+  display: none;
+}
+
+.pa-history-links .text-link,
+.pa-task-group .text-link,
+.pa-transcript .pa-entry > .text-link {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.pa-history-links .text-link svg {
+  flex: none;
+}
+.pa-comparison [aria-expanded] {
+  flex: 1;
+}
+.pa-comparison [aria-expanded] > span {
+  flex: 1;
+  min-width: 0;
+}
+.pa-comparison dd span {
+  color: var(--muted);
+}

@@ -1,0 +1,204 @@
+// The isolated Pulso demo stores the workspace in this browser context only.
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+
+const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--mute-audio'] });
+try {
+  const page = await browser.newPage({ viewport: { width: 1360, height: 820 }, reducedMotion: 'reduce' });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.setDefaultTimeout(8000);
+  await page.clock.setFixedTime(new Date('2026-12-12T15:00:00Z'));
+  await page.goto(process.env.WEEKORA_TEST_URL || 'http://127.0.0.1:5174/');
+  const el = (selector) => page.locator(selector);
+  const button = (name, root = page) => root.getByRole('button', { name, exact: true });
+  const nav = (name) => button(name, el('.floating-nav-pill')).click();
+  const sidebar = el('.pf-panel[data-sidebar]');
+  const dock = el('.floating-navigation');
+  const home = el('.pa-home');
+  const composer = el('.pa-composer');
+  const field = composer.locator('textarea');
+  const primary = composer.locator('.pf-context');
+  const refs = composer.locator('.pa-extra-screens button');
+  const add = async (label) => {
+    await button('Agregar referencia', composer).click();
+    const menu = page.getByRole('dialog', { name: 'Agregar referencia' });
+    await menu.getByRole('button', { name: label }).first().click();
+    await menu.waitFor({ state: 'hidden' });
+  };
+  await field.fill('Borrador de Inicio');
+  await nav('Checklists');
+  await el('.project-line').filter({ hasText: 'Estudio Atlas' }).click();
+  await el('.pf-device button').click();
+  const appearance = () => el('.pf-panel').evaluate((node) => {
+    const panel = getComputedStyle(node);
+    const header = getComputedStyle(node.querySelector('.pf-top'));
+    return [panel.background, panel.border, panel.borderRadius, panel.boxShadow, panel.backdropFilter,
+      panel.padding, header.borderBottom, header.padding];
+  });
+  const floatingStyle = await appearance();
+  await button('Mostrar como barra lateral').click();
+  await sidebar.waitFor();
+  assert.deepEqual(await appearance(), floatingStyle);
+  const checkGeometry = async () => {
+    const panel = await sidebar.boundingBox();
+    const workspace = await el('#workspace').boundingBox();
+    const navigation = await dock.boundingBox();
+    const face = await el('.pf-device').boundingBox();
+    const slot = await el('.pf-space').boundingBox();
+    assert.ok(panel.x > 0 && panel.x <= 20);
+    assert.ok(Math.abs(face.x - slot.x) < 1 && Math.abs(face.y - slot.y) < 1);
+    assert.ok(Math.abs(panel.y * 2 + panel.height - page.viewportSize().height) < 1);
+    const gap = navigation.x - (panel.x + panel.width);
+    assert.ok(Math.abs(gap - panel.x) < 1);
+    assert.ok(navigation.x + navigation.width <= page.viewportSize().width);
+    assert.ok(Math.abs(workspace.x + workspace.width - page.viewportSize().width) < 1);
+    if (page.viewportSize().width >= 900) {
+      assert.ok(Math.abs(workspace.x - (panel.x + panel.width)) < 1);
+      assert.ok(navigation.x + navigation.width <= (await el('#workspace > .page').boundingBox()).x);
+    }
+    assert.ok(await sidebar.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+  };
+  await checkGeometry();
+  await el('.floating-profile-button').click();
+  const profile = await el('.floating-profile-panel').boundingBox();
+  const navigation = await dock.boundingBox();
+  assert.ok(profile.x > navigation.x + navigation.width);
+  await page.keyboard.press('Escape');
+  await field.fill('Agregá una tarea para revisar el resumen');
+  await nav('Finanzas');
+  await page.getByRole('combobox',{name:'Espacio financiero'}).click();
+  await page.getByRole('option',{name:'Personal',exact:true}).click();
+  await checkGeometry();
+  assert.match(await primary.innerText(), /Estudio Atlas/);
+  await add(/Agregar sección actual/);
+  await add(/^Casa Norte$/);
+  await button('Agregar referencia', composer).click();
+  const picker = composer.getByRole('dialog', { name: 'Agregar referencia' });
+  await picker.getByRole('textbox').fill('personal');
+  assert.ok(await picker.getByRole('button', { name: /Agregar sección actual/ }).isDisabled());
+  await page.keyboard.press('Escape');
+  assert.ok(await sidebar.isVisible());
+  assert.equal(await refs.count(), 2);
+  assert.match(await refs.first().innerText(), /Personal · diciembre/);
+  await nav('Agenda');
+  await add(/Agregar sección actual/);
+  assert.equal(await refs.count(), 3);
+  await nav('Inicio');
+  await home.waitFor();
+  assert.equal(await sidebar.count(), 0);
+  assert.equal((await dock.boundingBox()).x, 20);
+  assert.equal((await el('#workspace').boundingBox()).x, 0);
+  assert.match(await primary.innerText(), /Estudio Atlas/);
+  assert.equal(await refs.count(), 3);
+  assert.match(await field.inputValue(), /revisar el resumen/);
+  await button('Retomar borrador de Inicio').click();
+  assert.equal(await field.inputValue(), 'Borrador de Inicio');
+  await button('Retomar borrador de otra pestaña').click();
+  assert.equal(await refs.count(), 3);
+  await refs.nth(1).click();
+  await nav('Proyectos');
+  await sidebar.waitFor();
+  await checkGeometry();
+  assert.equal(await refs.count(), 2);
+  await field.press('Enter');
+  await sidebar.locator('.pa-stop').waitFor();
+  await nav('Agenda');
+  await button('Confirmar', sidebar).waitFor();
+  assert.match(await sidebar.locator('.pf-origins').innerText(), /Enviado desde Proyectos/);
+  assert.match(await sidebar.locator('.pf-origins').innerText(), /Estudio Atlas/);
+  assert.equal(await refs.count(), 0);
+  await button('Confirmar', sidebar).click();
+  await button('Confirmar', sidebar).waitFor({ state: 'hidden' });
+  const target = await page.evaluate(() => {
+    const ws = JSON.parse(localStorage.getItem('personal-workspace.preview.v1'));
+    return ws.checklists.find((list) => list.loose.some((b) => b.text === 'revisar el resumen'));
+  });
+  assert.equal(target?.projectId, 'atlas');
+  await button('Editar mensaje', sidebar).click();
+  assert.equal(await refs.count(), 2);
+  await field.press('Escape');
+  assert.ok(await sidebar.isVisible());
+  await el('button.due-day[data-date="2026-12-14"]').click();
+  await button('Consultar a Pulso').click();
+  assert.match(await primary.innerText(), /14 de diciembre/);
+  await nav('Finanzas');
+  assert.match(await primary.innerText(), /14 de diciembre/);
+  assert.match(await sidebar.locator('.pf-top small').innerText(), /Estudio Atlas/);
+  await field.fill('Creá un aviso para revisar las cuotas');
+  await field.press('Enter');
+  await button('Confirmar', sidebar).waitFor();
+  assert.match(await sidebar.locator('.pf-origins').last().innerText(), /Abierto desde Estudio Atlas/);
+  await button('Descartar', sidebar).click();
+  await button('Descartar', sidebar).waitFor({ state: 'hidden' });
+  await field.fill('Consultá @casa');
+  await composer.locator('.pa-mention-menu').waitFor();
+  await field.press('Enter');
+  await composer.locator('input[type=file]').setInputFiles({
+    name: 'prueba.txt',
+    mimeType: 'text/plain',
+    buffer: Buffer.from('Ficha de prueba'),
+  });
+  await add(/^Dominios$/);
+  await nav('Inicio');
+  await home.waitFor();
+  await button('Quitar prueba.txt', home).waitFor();
+  assert.equal(await home.locator('.pa-composer .pa-mention').count(), 1);
+  assert.match(await refs.first().innerText(), /Dominios/);
+  await button('Quitar prueba.txt', home).click();
+  await refs.first().click();
+  await field.fill('');
+  await nav('Finanzas');
+  await sidebar.waitFor();
+  await page.setViewportSize({ width: 390, height: 710 });
+  await checkGeometry();
+  await el('.floating-profile-button').click();
+  const compactProfile = await el('.floating-profile-panel').boundingBox();
+  assert.ok(compactProfile.x >= 0 && compactProfile.x + compactProfile.width < (await dock.boundingBox()).x);
+  await page.keyboard.press('Escape');
+  const narrowStyle = await appearance();
+  await button('Mostrar como flotante').click();
+  await sidebar.waitFor({ state: 'hidden' });
+  assert.ok(await el('.pf-panel').isVisible());
+  assert.deepEqual(await appearance(), narrowStyle);
+  await nav('Inicio');
+  await home.waitFor();
+  if (await button('Retomar borrador de Inicio').isVisible())
+    await button('Retomar borrador de Inicio').click();
+  assert.equal(await field.inputValue(), 'Borrador de Inicio');
+  await page.setViewportSize({ width: 1360, height: 820 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await nav('Checklists');
+  await el('.pf-device button').click();
+  const checkMotion = async (name) => {
+    const frame = await button(name).evaluate(async (trigger) => {
+      const shell = document.querySelector('.shell');
+      const bounds = (s) => document.querySelector(s).getBoundingClientRect();
+      trigger.click();
+      await new Promise(requestAnimationFrame);
+      const transition = shell.getAnimations().find((a) => a.transitionProperty === '--pf-open');
+      if (!transition) throw new Error('Falta la transición lateral');
+      transition.pause();
+      transition.currentTime = 65;
+      const edge = bounds('.pf-panel').right;
+      const distance = bounds('.floating-navigation').x - edge;
+      const workspace = bounds('#workspace').x;
+      const width = bounds('.pf-panel').width;
+      transition.play();
+      await transition.finished;
+      return { edge, distance, workspace, width };
+    });
+    assert.ok(frame.edge > 0 && frame.edge < frame.width);
+    assert.ok(Math.abs(frame.distance - 20) < 1);
+    assert.ok(Math.abs(frame.workspace - frame.edge) < 1);
+  };
+  await checkMotion('Mostrar como barra lateral');
+  await checkGeometry();
+  await checkMotion('Minimizar Pulso');
+  await sidebar.waitFor({ state: 'hidden' });
+  assert.equal((await dock.boundingBox()).x, 20);
+  assert.deepEqual(errors, []);
+  console.log('OK · Panel izquierdo, navegación y animación, referencias, Inicio, origen, edición y confirmación entre pestañas.');
+} finally {
+  await browser.close();
+}

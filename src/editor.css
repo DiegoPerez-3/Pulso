@@ -1,0 +1,537 @@
+.wk-editor {
+  position: relative;
+  max-width: 900px;
+  width: 100%;
+  margin-inline: auto;
+  container: document-view / inline-size;
+  padding-bottom: 80px;
+  color: var(--text);
+}
+
+.wk-editor button,
+.wk-editor input,
+.wk-editor textarea {
+  font: inherit;
+}
+.wk-editor button {
+  cursor: pointer;
+  color: inherit;
+}
+.wk-editor button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.wk-back,
+.wk-section-add,
+.wk-adds button,
+.wk-disclosure,
+.wk-editor .wk-menu button,
+.wk-editor .wk-icon,
+.wk-editor .wk-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: transparent;
+  border: 0;
+}
+.wk-back,
+.wk-section-add,
+.wk-adds button,
+.wk-disclosure,
+.wk-editor .wk-icon,
+.wk-editor .wk-menu button,
+.wk-box {
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease;
+}
+.wk-editor .wk-back {
+  color: var(--icon);
+  font-size: 13px;
+  padding: 6px 8px 6px 4px;
+  border-radius: 5px;
+  margin: 0 0 15px -4px;
+}
+.wk-editor-header {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: clamp(24px, 4cqw, 36px);
+}
+.wk-document-title { min-width: 0; flex: 1 1 260px; }
+.wk-document-meta { display: flex; gap: 10px 20px; flex-wrap: wrap; align-items: center; margin-top: 15px; }
+.wk-document-meta .checklist-project-meta { display: inline-flex; align-items: center; gap: 6px; white-space: normal; overflow-wrap: anywhere; }
+.wk-document-meta .checklist-project-meta svg { color: var(--project-color, var(--accent)); }
+.wk-document-sheet { background: var(--surface); padding: clamp(16px, 3.15cqw, 32px); border-radius: 14px; }
+.wk-editor-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.13;
+  font-size: clamp(31px, 3.5vw, 46px);
+  font-weight: 490;
+  letter-spacing: -0.035em;
+}
+.wk-document-title .index-document-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: color-mix(in srgb, var(--project-color) 10%, var(--surface));
+}
+.wk-checklist-header,
+.wk-checklist-header > div,
+.wk-group-header,
+.wk-progress,
+.wk-adds,
+.wk-drag-overlay {
+  display: flex;
+  align-items: center;
+}
+.wk-checklist-header {
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 17px;
+}
+.wk-checklist-header > div {
+  gap: 9px;
+}
+.wk-checklist-header > div svg {
+  color: var(--accent);
+}
+.wk-checklist-header h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 550;
+  letter-spacing: -0.045em;
+}
+.wk-editor .wk-section-add {
+  border: 1px solid var(--line);
+  border-radius: var(--r-control, 7px);
+  background: var(--surface);
+  font-size: 12px;
+  padding: 7px 11px;
+  min-height: 32px;
+}
+.wk-progress {
+  position: relative;
+  margin-inline-end: 39px;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+.wk-progress-track {
+  width: 54px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--line);
+}
+.wk-progress-track > span {
+  background: var(--project-color, var(--accent));
+  display: block;
+  height: 100%;
+  transition: width 140ms ease-out;
+}
+.wk-completion {
+  position: absolute;
+  inset-inline-start: calc(100% + 7px);
+  pointer-events: none;
+}
+.wk-group {
+  border-top: 1px solid var(--line);
+  padding: 19px 0 18px;
+}
+.wk-group-header {
+  margin-bottom: 8px;
+  gap: 6px;
+}
+.wk-group-header h3,
+.wk-group-header input {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text);
+  font-weight: 570;
+  letter-spacing: -0.025em;
+}
+.wk-group-header h3 {
+  margin: 2px 0;
+}
+.wk-group-header input {
+  border: 1px solid transparent;
+  width: 24ch;
+  max-width: calc(100% - 96px);
+  border-radius: 4px;
+  padding: 1px 3px;
+  margin-left: -4px;
+  background: transparent;
+}
+.wk-group-header input:focus {
+  background: var(--surface);
+}
+.wk-block {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 24px minmax(0, 1fr) 52px;
+  gap: 3px;
+  align-items: start;
+  padding: 2px var(--list-row-inset);
+  min-height: 35px;
+  border-radius: 0;
+}
+.wk-block:has(.wk-menu) {
+  z-index: 4;
+}
+.wk-block.is-dragging {
+  opacity: 0.32;
+}
+.wk-editor .wk-icon,
+.wk-editor .wk-check,
+.wk-paragraph-marker {
+  border: 0;
+  padding: 0;
+  width: 24px;
+  height: 30px;
+  border-radius: 4px;
+  color: var(--icon);
+}
+.wk-paragraph-marker {
+  display: grid;
+  place-items: center;
+}
+.wk-editor .wk-icon:enabled:focus-visible { color: var(--bright); }
+.wk-editor .wk-handle {
+  cursor: grab;
+  touch-action: none;
+}
+.wk-editor .wk-handle:active {
+  cursor: grabbing;
+}
+.wk-editor .wk-check {
+  align-items: center;
+  justify-content: center;
+}
+.wk-box {
+  display: inline-flex;
+  box-sizing: border-box;
+  height: 16px;
+  width: 16px;
+  border-radius: 4px;
+  border: 1.4px solid var(--muted);
+}
+.wk-box.is-checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.wk-box svg {
+  width: 100%;
+  height: 100%;
+}
+.wk-block textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: 30px;
+  field-sizing: content;
+  resize: none;
+  overflow: hidden;
+  padding: 4px;
+  border: 0;
+  border-radius: 3px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--text);
+  background: transparent;
+  letter-spacing: -0.01em;
+}
+.wk-block textarea::placeholder,
+.wk-group-header input::placeholder {
+  color: var(--muted);
+}
+.wk-block.paragraph textarea {
+  color: var(--muted);
+}
+.wk-block.is-done textarea {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.wk-block:has(.wk-ask) { grid-template-columns: 24px 24px minmax(0, 1fr) 78px; }
+.wk-block:has(.wk-reminder) { grid-template-columns:24px 24px minmax(0,1fr) 78px; }
+.wk-block:has(.wk-reminder):has(.wk-ask) { grid-template-columns:24px 24px minmax(0,1fr) 104px; }
+.wk-editor .wk-icon.wk-reminder { color:var(--sand); }
+.wk-editor .is-done .wk-icon.wk-reminder { color:var(--faint); }
+.task-reminder-origin { display:grid; gap:6px; padding:0 0 16px; margin-bottom:16px; border-bottom:1px solid var(--rule); font-size:13px; overflow-wrap:anywhere; }
+.task-reminder-origin > span { color:var(--muted); white-space:pre-wrap; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.task-reminder-origin small { font-size:12px; color:var(--faint); }
+.task-reminder-origin button { justify-self:start; }
+@media (prefers-reduced-motion:no-preference) {
+  .wk-reminder { animation:task-bell 180ms var(--ease); }
+}
+@keyframes task-bell { from { opacity:0; transform:scale(.88); } }
+.wk-block-tools {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  gap: 3px;
+}
+.wk-menu {
+  position: absolute;
+  top: 29px;
+  right: 0;
+  width: 202px;
+  z-index: 5;
+  padding: 5px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: var(--r-icon, 9px);
+  box-shadow: 0 12px 35px color-mix(in srgb, var(--bg) 75%, transparent);
+}
+.wk-editor .wk-menu button {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  gap: 9px;
+  border-radius: 4px;
+  font-size: 12px;
+  min-height: 31px;
+  padding: 5px 8px;
+}
+.wk-editor .wk-menu button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.wk-menu hr {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+  margin: 4px 1px;
+}
+.wk-move-label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  margin: 5px 7px;
+}
+.wk-adds {
+  gap: 4px;
+  margin-left: 26px;
+}
+.wk-editor .wk-adds button,
+.wk-editor .wk-disclosure {
+  min-height: 28px;
+  color: var(--muted);
+  border-radius: 5px;
+  font-size: 12px;
+  padding: 3px 6px;
+}
+.wk-done {
+  margin-top: 6px;
+}
+.wk-editor .wk-disclosure {
+  margin-left: 22px;
+  gap: 5px;
+}
+.wk-disclosure > span:first-child {
+  display: grid;
+  place-items: center;
+}
+.wk-done-count {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+.wk-gap {
+  height: 1px;
+}
+.wk-gap.is-target {
+  box-sizing: border-box;
+  height: 31px;
+  margin: 2px 0 2px 26px;
+  border: 1px dashed var(--accent);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.wk-drag-overlay {
+  box-sizing: border-box;
+  gap: 8px;
+  width: 100%;
+  min-height: 35px;
+  padding: 7px 9px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  box-shadow: 0 5px 20px color-mix(in srgb, var(--bg) 65%, transparent);
+  background: var(--raised);
+  color: var(--text);
+  font-size: 14px;
+  cursor: grabbing;
+}
+.wk-drag-overlay svg {
+  flex: none;
+  color: var(--accent);
+}
+.wk-drag-overlay span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wk-visually-hidden {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .wk-editor .wk-handle,
+  .wk-delete,
+  .wk-ask,
+  .wk-options,
+  .wk-remove-section {
+    opacity: 0;
+  }
+  .wk-editor .wk-block:is(:hover, :focus-within) .wk-handle,
+  .wk-block:is(:hover, :focus-within) .wk-delete,
+  .wk-block:is(:hover, :focus-within) .wk-ask,
+  .wk-block:is(:hover, :focus-within) .wk-options,
+  .wk-group-header:is(:hover, :focus-within) .wk-remove-section {
+    opacity: 1;
+  }
+  .wk-editor
+    :is(
+      .wk-back,
+      .wk-icon,
+      .wk-section-add,
+      .wk-adds button,
+      .wk-disclosure,
+      .wk-menu button:not(:disabled)
+    ):enabled:hover {
+    background: var(--hover);
+    color: var(--bright);
+  }
+  .wk-editor .wk-check:hover .wk-box {
+    border-color: var(--accent);
+  }
+  .wk-block:hover {
+    background: color-mix(in srgb, var(--hover) 55%, transparent);
+  }
+}
+@media (max-width: 620px) {
+  .wk-editor-header {
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+  .wk-block {
+    grid-template-columns: 20px 22px minmax(0, 1fr) 50px;
+    gap: 2px;
+  }
+  .wk-adds {
+    margin-left: 21px;
+  }
+}
+@container document-view (max-width: 480px) {
+  .wk-editor-header h1 { gap: 10px; }
+  .wk-document-title .index-document-icon { width: 32px; height: 32px; border-radius: 9px; }
+  .wk-document-title .index-document-icon svg { width: 19px; }
+  .wk-editor-header .project-settings { margin-left: 0; }
+  .wk-document-sheet { padding: 14px 9px; }
+  .wk-checklist-header { flex-wrap: wrap; gap: 7px; }
+  .wk-checklist-header h2 { font-size: 18px; }
+  .wk-block { padding-inline: 4px; }
+  .wk-group-header input { flex: 1; min-width: 0; }
+}
+.wk-editor .wk-block .wk-icon.wk-delete:is(:hover,:focus-visible) {
+  color: var(--overdue);
+  background: color-mix(in srgb, var(--overdue) 10%, transparent);
+}
+.wk-actions, .wk-focus-bar, .wk-focus-bar > span {
+  display: flex; align-items: center; gap: 8px;
+}
+.wk-actions { flex-wrap: wrap; }
+.wk-editor .wk-focus-toggle, .wk-editor .wk-actions .project-settings {
+  margin: 0; padding: 0 12px; min-height: 36px; font-size: 12px; font-weight: 510;
+}
+.wk-focus-bar {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  background: linear-gradient(var(--bg) 81%, transparent);
+  padding: 10px 0 14px;
+  justify-content: space-between;
+  margin-bottom: clamp(20px, 5vh, 64px);
+}
+.wk-focus-bar .wk-focus-label { color: var(--faint); font-size: 12px; }
+.wk-focus-bar .wk-progress { margin-left: auto; }
+@container document-view (max-width: 510px) {
+  .wk-focus-bar .wk-focus-label { display: none; }
+  .wk-focus-bar .wk-progress { margin-left: 0; }
+}
+@container document-view (max-width: 330px) {
+  .wk-focus-bar .wk-progress-track { display: none; }
+}
+.wk-focus-bar kbd {
+  font: inherit;
+  font-size: 11px;
+  padding: 2px 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--muted);
+}
+[data-concentrating] .workspace { padding-inline: 0; scroll-padding-block-start: 62px; }
+[data-concentrating] .page { padding-top: 9px; }
+[data-concentrating] .wk-editor { max-width: 730px; }
+[data-concentrating] :is(.wk-back, .wk-document-title .index-document-icon, .wk-document-meta .checklist-project-meta, .wk-checklist-header > div) {
+  display: none;
+}
+[data-concentrating] .wk-document-sheet { padding: 0; background: none; }
+[data-concentrating] .wk-checklist-header { justify-content: flex-end; padding: 0; margin-top: -14px; }
+[data-concentrating] .wk-group:first-of-type { border-top: none; }
+[data-concentrating] .wk-group { padding-block: 23px; }
+[data-concentrating] .wk-group[data-section-id=loose] { padding-block: 4px 12px; }
+[data-concentrating] .wk-group[data-section-id=loose] .wk-group-header { display: none; }
+[data-concentrating] .wk-group[data-section-id=loose] .wk-adds { margin-left: 0; }
+@container document-view (min-width: 360px) {
+  [data-concentrating] .wk-group[data-section-id=loose]:not(:has(.wk-block)) {
+    width: calc(100% - 144px);
+    margin-top: -35px;
+  }
+}
+[data-concentrating] .wk-group-header :is(input,h3) { font-size: 19px; }
+[data-concentrating] .wk-block { padding-block: 7px; column-gap: 5px; }
+[data-concentrating] .wk-block textarea { font-size: 17px; line-height: 1.55; }
+[data-concentrating] .wk-block:focus-within:not(:hover) { background: none; }
+[data-concentrating] .wk-check { margin-top: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  [data-concentrating] .wk-group:not(:hover,:focus-within) .wk-group-header button,
+  [data-concentrating] .wk-group:has(.wk-block):not(:hover,:focus-within) .wk-adds,
+  [data-concentrating] .wk-checklist-header:not(:hover,:focus-within) .wk-section-add { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wk-block { transition: box-shadow 180ms; }
+  .wk-block .wk-icon,.wk-adds,.wk-group-header .wk-icon,.wk-section-add {
+    transition: opacity .15s, background-color .12s, color .12s;
+  }
+  .wk-focus-bar { animation: wk-focus-in 210ms var(--ease) both; }
+}
+@keyframes wk-focus-in {
+  from { opacity: 0; transform: translateY(-5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wk-editor *,
+  .wk-editor *::before,
+  .wk-editor *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}

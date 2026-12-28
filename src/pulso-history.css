@@ -1,0 +1,29 @@
+.pa-history-input {
+  position: sticky;
+  top: calc(66px - var(--dialog-inset));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: .25rem 0 .9rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--icon);
+  background: var(--bg);
+}
+.dialog[data-variant=history] :is(.pa-transcript,.pa-history-results) {
+  max-height: min(55dvh, max(6rem, calc(100dvh - 190px)));
+  padding-inline: 4px 9px;
+  scroll-padding-block: 12px;
+}
+.dialog[data-variant=history] .pa-user-body { background: var(--hover); }
+.dialog[data-variant=history] .pa-entry + .pa-entry[data-role=user] { margin-top: 1.25rem; }
+.dialog[data-variant=history] .pa-entry[data-role=assistant] { padding-inline: 0; }
+.pa-history-input input {width:100%;min-width:0;color:inherit;background:transparent;border:0;font:inherit;}
+.pa-history-results {overflow:auto;overscroll-behavior:contain;}
+.pa-history-results article {padding:.85rem .75rem;border-bottom:1px solid var(--line);}
+.pa-history-results small {color:var(--muted);}
+.pa-history-results article p {margin:.4rem 0;white-space:pre-wrap;overflow-wrap:anywhere;}
+.pa-history-links {display:flex;align-items:center;flex-wrap:wrap;gap:.4rem .9rem;}
+.pa-exchange .pa-entry:focus {outline:2px solid var(--accent);outline-offset:-2px;}

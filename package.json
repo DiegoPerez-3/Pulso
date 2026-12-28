@@ -1,0 +1,45 @@
+{
+  "name": "pulso",
+  "version": "0.5.15",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "dev:pulso": "vite --mode pulso-demo --host 127.0.0.1 --port 5174 --strictPort",
+    "build:pulso": "tsc --noEmit && vite build --mode pulso-demo --outDir dist-pulso-demo",
+    "desktop:pulso": "node scripts/build-pulso.mjs dev",
+    "notices": "node scripts/avisos-distribucion.mjs",
+    "preinstaller:pulso": "npm run notices",
+    "installer:pulso": "node scripts/build-pulso.mjs build",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "tauri": "tauri",
+    "desktop": "tauri dev",
+    "desktop:build": "tauri build --no-bundle",
+    "predesktop:installer": "npm run notices",
+    "desktop:installer": "tauri build --bundles nsis"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@radix-ui/react-select": "^2.4.1",
+    "@tauri-apps/api": "^2.8.0",
+    "lucide-react": "^0.562.0",
+    "motion": "^14.10.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-markdown": "^10.1.0",
+    "read-excel-file": "^8.0.3"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.0",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "playwright-core": "^1.56.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.8"
+  }
+}

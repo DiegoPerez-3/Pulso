@@ -1,0 +1,74 @@
+.reminder-fields {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  container-type: inline-size;
+  align-content:start;
+}
+.reminder-form .reminder-fields { margin-bottom: 16px; }
+.reminder-grid, .reminder-clock {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px 12px;
+  align-items: end;
+}
+.reminder-fields :is(label,.reminder-repeat) {
+  display:grid;
+  min-width:0;
+  gap:7px;
+  font-size:12px;
+  font-weight:520;
+}
+.reminder-fields :is(input, .select-trigger) {
+  margin:0;
+  padding:8px 11px;
+  width:100%;
+  min-width:0;
+  min-height:39px;
+  font-size:13px;
+  font-weight:400;
+  color:var(--text);
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:var(--r-control);
+}
+.reminder-fields small, .reminder-series span, .reminder-omitted summary {
+  font-size:12px;
+  font-weight:400;
+  line-height:1.45;
+  color:var(--muted);
+}
+.reminder-grid small { padding-bottom:3px; }
+.reminder-clock { grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; }
+.reminder-clock .tiny-button { min-height:39px; }
+.reminder-clock small { grid-column:1 / -1; font-variant-numeric:tabular-nums; }
+.reminder-series {
+  display:flex;
+  gap:10px;
+  padding-block:0 14px;
+  border-bottom:1px solid var(--rule);
+  color:var(--ice);
+}
+.reminder-series > div { display:grid; gap:4px; font-size:13px; color:var(--text); }
+.reminder-series strong { font-weight:550; }
+.reminder-fields .text-link {
+  justify-self:start;
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+  font-size:12px;
+  min-height:24px;
+}
+.reminder-all-day { display:flex; gap:12px; align-items:center; justify-content:space-between; }
+.reminder-omitted summary { cursor:pointer; }
+.reminder-omitted .text-link { display:flex; }
+.reminder-warning { margin:0 0 14px; font-size:12px; color:var(--sand); }
+@container (max-width: 329px) {
+  .reminder-grid { grid-template-columns: minmax(0,1fr); }
+  .reminder-clock { gap:6px; }
+  .reminder-fields .reminder-clock input { padding-inline:5px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .reminder-reveal { animation:reminder-show 160ms var(--ease); }
+}
+@keyframes reminder-show { from { opacity:0; transform:translateY(-4px); } }

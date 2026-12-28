@@ -1,0 +1,132 @@
+// Run against the isolated Pulso web demo.
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+
+const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--mute-audio'] });
+const page = await browser.newPage({ viewport: { width: 1090, height: 780 } });
+const errors = [];
+page.on('pageerror', (e) => {
+  console.error(e);
+  errors.push(e.message);
+});
+page.setDefaultTimeout(7000);
+const chat = page.locator('.pa-home');
+const field = chat.locator('textarea');
+const compose = chat.locator('.pa-composer');
+const menu = compose.locator('.pa-mention-menu');
+const button = (name, where = chat) => where.getByRole('button', { name, exact: true });
+async function send() {
+  await field.press('Enter');
+  await button('Detener').waitFor();
+  await button('Enviar mensaje').waitFor();
+}
+async function cite(body) {
+  await body.evaluate((el) => {
+    const r = document.createRange();
+    r.selectNodeContents(el);
+    const s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+  });
+  await button('Citar').click();
+}
+try {
+  await page.goto(process.env.WEEKORA_TEST_URL || 'http://127.0.0.1:5174/');
+  await field.fill('Correo persona@example.test');
+  assert.equal(await menu.count(), 0);
+  await field.fill('Escribo @texto');
+  await menu.waitFor();
+  await field.press('Escape');
+  await field.pressSequentially(' libre');
+  assert.equal(await menu.count(), 0);
+  await field.fill('Una línea larga del borrador\n'.repeat(12) + '@casa');
+  await menu.waitFor();
+  await field.press('Enter');
+  await field.press('Control+End');
+  await page.waitForFunction(() => {
+    const field = document.querySelector('.pa-home textarea');
+    const mirror = document.querySelector('.pa-home .pa-mention-mirror');
+    return field.scrollTop > 0 && Math.abs(field.scrollTop - mirror.scrollTop) <= 1;
+  });
+  await field.fill('');
+  await field.fill('Compará @casa');
+  await menu.waitFor();
+  await field.press('ArrowDown');
+  await field.press('ArrowUp');
+  await field.press('Enter');
+  assert.equal(await field.inputValue(), 'Compará @Casa Norte ');
+  await field.pressSequentially('con @meri');
+  await menu.getByRole('option').first().click();
+  const original = (await field.inputValue()).trim();
+  assert.equal(original, 'Compará @Casa Norte con @Meridiano');
+  await field.press('Control+z');
+  assert.equal(await compose.locator('mark').count(), 1);
+  await field.press('Control+y');
+  assert.equal((await field.inputValue()).trim(), original);
+  assert.equal(await field.evaluate((el) => getComputedStyle(el).color), 'rgba(0, 0, 0, 0)');
+  assert.equal(await compose.locator('mark').count(), 2);
+  await field.press('Home');
+  await field.pressSequentially('Hoy ');
+  assert.equal(await compose.locator('mark').count(), 2);
+  await field.press('End');
+  await field.pressSequentially('@');
+  await menu.waitFor();
+  await field.press('Escape');
+  await menu.waitFor({ state: 'hidden' });
+  await field.press('Backspace');
+  await send();
+  const user = chat.locator('.pa-user-body > p').first();
+  assert.equal(await user.locator('mark').count(), 2);
+  assert.match(await chat.locator('.pa-rich-reply').first().innerText(), /Casa Norte[\s\S]*Meridiano/);
+  await button('Guardar en favoritos').first().click();
+  await button('Quitar de favoritos').waitFor();
+  await button('Guardar en favoritos').last().click();
+  await cite(user);
+  await cite(chat.locator('.pa-rich-reply').first());
+  await button('2 fragmentos citados', compose).click();
+  assert.equal(await compose.locator('.pa-quote').count(), 2);
+  await button('Quitar cita 1', compose).click();
+  assert.equal(await compose.locator('.pa-quote').count(), 1);
+  await cite(user);
+  await field.fill('Planificá con @meri');
+  await field.press('Enter');
+  await send();
+  await button('2 fragmentos citados', chat.locator('.pa-user-body')).click();
+  await chat.locator('.pa-user-body .pa-quote button').last().click();
+  const history = page.getByRole('dialog', { name: 'Conversación con Pulso' });
+  await history.locator('.pa-exchange [data-role=user]').waitFor();
+  await button('Cerrar', history).click();
+  await history.waitFor({ state: 'hidden' });
+  await field.fill('Borrador privado');
+  assert.equal(await field.inputValue(), 'Borrador privado');
+  await button('Editar mensaje').last().click();
+  await button('2 fragmentos citados', compose).waitFor();
+  assert.equal(await compose.locator('mark').count(), 1);
+  await button('Cancelar').click();
+  assert.equal(await field.inputValue(), 'Borrador privado');
+  await button('Historial').click();
+  await button('Favoritos', history).click();
+  const hits = history.locator('.pa-history-results article');
+  await hits.nth(1).waitFor();
+  assert.equal(await hits.count(), 2);
+  await history.getByRole('searchbox').fill('Compará');
+  await hits.first().waitFor();
+  await button('Ver conversación', history).first().click();
+  await button('Volver a favoritos', history).click();
+  assert.equal(await history.getByRole('searchbox').inputValue(), 'Compará');
+  await history.getByRole('searchbox').fill('');
+  await hits.nth(1).waitFor();
+  await button('Quitar de favoritos', history).first().click();
+  await hits.nth(1).waitFor({ state: 'hidden' });
+  await button('Ver conversación', history).click();
+  await button('Editar mensaje', history).click();
+  await history.waitFor({ state: 'hidden' });
+  assert.equal((await field.inputValue()).trim(), 'Hoy ' + original);
+  assert.equal(await compose.locator('mark').count(), 2);
+  await field.press('Escape');
+  assert.equal(await field.inputValue(), 'Borrador privado');
+  assert.deepEqual(errors, []);
+  console.log('OK · Menciones, citas múltiples, favoritos por mensaje, búsqueda, edición y restauración.');
+} finally {
+  await browser.close();
+}

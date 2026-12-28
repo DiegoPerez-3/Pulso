@@ -1,0 +1,55 @@
+.plan-top .finance-disclosure { padding-inline: var(--list-row-inset); margin-top: 6px; }
+.plan-top .finance-amount {margin-block:6px}
+.plan-top .finance-context {font-size:12px}
+.plan-fields {display:grid;gap:14px;min-width:0}
+.plan-fields:empty {display:none}
+.plan-labeled {display:grid;gap:6px;color:var(--muted);font-size:12px}
+.plan-fields > * {min-width:0;margin:0}
+.plan-fields .select-trigger {margin-bottom:0}
+.plan-fields .plan-late {font-size:12px}
+.plan-schedule .plan-line .finance-money {overflow-wrap:anywhere}
+.plan-top .finance-amount:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+@media(forced-colors:active){.plan-meter .finance-recovery-track {border:1px solid CanvasText}.plan-meter .finance-recovery-track span {background:Highlight;forced-color-adjust:none}}
+.plan-fields input[type=date],.plan-fields input[type=month] {color-scheme:dark}
+.plan-pair {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:12px}
+.plan-pair:empty{display:none}
+.plan-review {padding:12px;background:var(--raised);border-radius:var(--r-control);font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.plan-schedule .pro-balance {gap:6px}
+.plan-schedule .pro-choices {margin-top:8px}
+.plan-meter {padding:11px var(--list-row-inset);border-bottom:1px solid var(--rule)}
+.plan-meter > button {width:100%;display:block;text-align:left;border-radius:0}
+.plan-meter .finance-recovery-track {display:block;margin:10px 0 7px;height:5px}
+.plan-meter .finance-recovery-track span {border-radius:3px}
+.plan-meter:has(.plan-warn) .finance-recovery-track span {background:var(--warn)}
+.plan-meter:has(.plan-late) .finance-recovery-track span {background:var(--overdue)}
+.plan-meter .plan-split {display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;font-size:13px;overflow-wrap:anywhere}
+.plan-meter strong {font-weight:540}
+.plan-meter small,.plan-meter .text-link {font-size:12px}
+.plan-meter small {color:var(--muted)}
+.plan-meter small.plan-warn,.plan-top .plan-warn {color:var(--warn)}
+.plan-meter small.plan-late,.plan-late {color:var(--overdue)}
+.plan-meter[data-saved],.pro-balance[data-saved] {background:color-mix(in srgb,var(--success) 10%,transparent)}
+@media(prefers-reduced-motion:no-preference) {
+ .plan-meter[data-saved],.pro-balance[data-saved] {animation:plan-saved 1100ms ease-out both}
+ @keyframes plan-saved {0%,24%{background-color:color-mix(in srgb,var(--success) 12%,transparent)}100%{background-color:transparent}}
+}
+.plan-more {margin-top:12px}
+.plan-right {text-align:right;margin-left:auto}
+.plan-card-name {display:inline-flex;align-items:center;gap:8px}
+.finance-accounts + .finance-section {margin-top:30px}
+.plan-line {width:100%}
+@container ledger-section (max-width:410px) {
+ .finance-entry.plan-line {grid-template-columns:var(--entry-icon) minmax(0,1fr) auto;row-gap:3px}
+ .plan-line .finance-money {grid-column:2/-1;grid-row:2}
+}
+@container finance (min-width:860px) {
+ .finance-ledger.plan-layout {grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+}
+@container finance (max-width:850px) {
+ .finance-nav:has(.finance-scopes button:nth-of-type(5)) {align-items:start;flex-direction:column-reverse;gap:0}
+}
+@media (hover:hover) and (pointer:fine){.plan-meter>button:hover strong{color:var(--accent)}}
+@media(prefers-reduced-motion:no-preference){
+ .plan-fields,.plan-schedule[open] .pro-choices {animation:pro-enter 160ms var(--ease) both}
+ .plan-meter strong,.plan-meter .finance-recovery-track span{transition:color 140ms,background-color 140ms,transform 220ms var(--ease)}
+}

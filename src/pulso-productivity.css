@@ -1,0 +1,197 @@
+.pa-mention {
+  color: light-dark(#284f79, #bbd7ff);
+  background: light-dark(#dfeaf9, #30445f);
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px light-dark(#dfeaf9, #30445f);
+  box-decoration-break: clone;
+}
+.pa-mention > span {
+  position: relative;
+  color: transparent;
+}
+.pa-mention svg {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 0.88em;
+  width: 0.88em;
+  color: light-dark(#284f79, #bbd7ff);
+}
+.pa-mention-mirror {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  color: var(--text);
+  font: inherit;
+  pointer-events: none;
+  user-select: none;
+}
+.pa-prompt-field .pa-mention-mirror + textarea {
+  position: relative;
+  color: transparent;
+  caret-color: var(--text);
+}
+.pa-mention-mirror + textarea::selection {
+  background: color-mix(in srgb, var(--text) 20%, transparent);
+  color: transparent;
+}
+.pa-mention-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.pa-mention-menu .pa-context-results button[aria-selected='true'] {
+  background: var(--raised);
+}
+.pa-mention-menu .pa-context-results button small {
+  max-width: 45%;
+  overflow-wrap: anywhere;
+}
+.pa-quotes {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.pa-user-body > .pa-quotes {
+  margin-block: 3px 6px;
+}
+.pa-quote-count,
+.pa-add-quote {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--muted);
+  width: fit-content;
+  padding: 3px;
+}
+.pa-quote-count:hover,
+.pa-quote button:hover,
+.pa-add-quote:hover {
+  color: var(--bright);
+}
+.pa-quote-count[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.pa-quote-list {
+  display: grid;
+  gap: 8px;
+  max-height: min(180px, 23dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.pa-quote {
+  display: flex;
+  align-items: center;
+  border-left: 3px solid light-dark(#7993b7, #88a6cc);
+  padding-left: 9px;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.pa-quote > span,
+.pa-quote button:not(.icon-button) {
+  flex: 1;
+  min-width: 0;
+}
+.pa-quote button:not(.icon-button) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: none;
+  font: inherit;
+  text-align: left;
+  gap: 8px;
+  color: var(--text);
+}
+.pa-quote span span {
+  display: block;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.pa-quote small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.pa-quote svg {
+  flex: none;
+}
+.pa-quote .icon-button {
+  align-self: flex-start;
+  position: sticky;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+.pa-composer:has(.pa-quotes) {
+  max-height: 70dvh;
+  overflow-y: auto;
+}
+.pa-composer:has(.pa-quotes) > * {
+  flex-shrink: 0;
+}
+.pa-message-actions > span:empty {
+  display: none;
+}
+.pa-entry[data-role='assistant'] .pa-message-actions > span {
+  order: 1;
+}
+.icon-button.pa-star[aria-pressed='true'],
+.pa-history-tabs button[aria-pressed='true'] svg {
+  color: light-dark(#936100, #edc278);
+}
+.pa-history-tabs {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 12px;
+}
+.pa-history-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  border-bottom: 2px solid transparent;
+  padding: 7px 8px;
+}
+.pa-history-tabs button[aria-pressed='true'] {
+  border-color: currentColor;
+  color: var(--text);
+  font-weight: 550;
+}
+.pa-history-tabs button[aria-pressed='false']:hover {
+  background: var(--hover);
+  border-radius: 7px 7px 0 0;
+}
+.pa-history-results .pa-star {
+  float: right;
+  width: 30px;
+  height: 30px;
+}
+@media (forced-colors: active) {
+  .pa-mention-mirror {
+    display: none;
+  }
+  .pa-prompt-field .pa-mention-mirror + textarea {
+    color: FieldText;
+  }
+  .pa-mention > span {
+    color: inherit;
+  }
+  .pa-mention svg {
+    display: none;
+  }
+}

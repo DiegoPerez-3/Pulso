@@ -1,0 +1,378 @@
+.finance-page .selection-group {
+  overflow-x: clip;
+}
+@container finance (max-width: 480px) {
+  .finance-scopes svg {
+    display: none;
+  }
+}
+.report-summary:has(.report-graph details[open]) .report-main {
+  align-content: start;
+}
+.report-graph .finance-scroll {
+  max-height: 310px;
+  overscroll-behavior: contain;
+}
+.report-graph thead {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+}
+.report-period button {
+  font-size: inherit;
+  color: var(--muted);
+  text-align: left;
+}
+.report-period button:hover {
+  color: var(--text);
+}
+.report-controls,
+.report-export,
+.report-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-width: 0;
+}
+.report-controls {
+  margin-bottom: 14px;
+}
+.report-controls:focus {
+  outline: none;
+}
+.report-controls .select-trigger[data-variant='filter'],
+.report-graph .select-trigger[data-variant='filter'] {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 12px;
+  min-height: 32px;
+}
+.report-controls label,
+.report-export,
+.report-axis,
+.report-readout,
+.report-period,
+.report-main small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.report-controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.report-controls input[type='date'] {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 6px 8px;
+  border-radius: 7px;
+  font: inherit;
+}
+.report-check input,
+.load-review input[type='checkbox'] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.report-check {
+  margin-left: auto;
+  cursor: pointer;
+}
+.report-period {
+  margin: 19px 0 12px;
+}
+.report-period span:first-child {
+  color: var(--text);
+}
+.report-main {
+  min-height: 0;
+}
+.report-main dl {
+  margin: 6px 0 2px;
+  display: grid;
+}
+.report-main dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.report-main dt {
+  font-size: 13px;
+}
+.report-main dd {
+  margin: 0 0 0 auto;
+  text-align: right;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  max-width: 100%;
+  container-type: inline-size;
+  width: 52%;
+}
+.report-main dd .finance-value > span {
+  font-size: min(1em, calc(165cqi / var(--digits)));
+}
+.report-main small {
+  display: block;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  letter-spacing: 0;
+}
+.report-summary.finance-summary > .report-graph {
+  padding-inline: var(--finance-pad);
+}
+.report-graph .finance-heading {
+  margin: 0 0 12px;
+}
+.report-axis,
+.report-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.report-readout strong {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.report-plot {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  column-gap: 14px;
+  grid-template-rows: 1fr auto;
+}
+.report-plot .report-axis {
+  grid-column: 2;
+}
+.report-scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 13px 0 2px;
+}
+.report-bars:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.report-bars:focus-visible > div[data-picked='true'] {
+  background: var(--hover);
+}
+.report-bars {
+  display: flex;
+  position: relative;
+  min-height: 145px;
+  flex: 1;
+  margin: 20px 0 9px;
+  background: repeating-linear-gradient(to bottom, var(--rule) 0 1px, transparent 1px 25%);
+}
+.report-bars > i {
+  position: absolute;
+  height: 1px;
+  background: var(--line);
+  width: 100%;
+}
+.report-bars > div {
+  position: relative;
+  flex: 1;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.report-bars > div[data-picked='true'] {
+  background-color: #ffffff0a;
+}
+@media (hover: hover) and (pointer: fine) {
+  .report-bars > div:hover { background-color: var(--hover); }
+}
+.report-bars span {
+  position: absolute;
+  inset-inline: 0;
+  width: 74%;
+  max-width: 42px;
+  margin: auto;
+  background: linear-gradient(0deg, #84b39b, var(--success));
+  opacity: 0.86;
+  border-radius: 3px 3px 1px 1px;
+  transform-origin: top;
+  height: 100%;
+  top: 0;
+}
+.report-bars [data-loss='true'] {
+  background: var(--sand);
+  transform-origin: top;
+  border-radius: 1px 1px 3px 3px;
+}
+.report-bars [data-picked='true'] span {
+  opacity: 1;
+}
+.report-ranking { border: 0; padding-top: 0; }
+.report-ranking,
+.report-details,
+.report-status {
+  margin-top: 28px;
+}
+.report-tabs {
+  gap: 3px;
+  margin-bottom: 10px;
+  width: fit-content;
+}
+.report-tabs button {
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.report-tabs button:is([aria-pressed='true'], :hover) {
+  color: var(--text);
+}
+.report-export {
+  gap: 10px;
+}
+.report-export small {
+  overflow-wrap: anywhere;
+}
+.finance-selection .report-export {
+  margin-left: auto;
+}
+.report-status h3 {
+  font-size: 14px;
+  font-weight: 520;
+  margin: 20px 0 8px;
+}
+.report-status .finance-recovery-track {
+  display: block;
+}
+.report-status summary {
+  min-height: 38px;
+  padding-inline: var(--list-row-inset);
+}
+.report-details .finance-entry,
+.report-status .finance-entry {
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+}
+:is(.report-details, .report-status) .finance-entry > :is(.finance-entry-title, .finance-money) {
+  grid-area: auto;
+}
+.report-ranking .finance-table-link svg {
+  vertical-align: middle;
+  color: var(--muted);
+}
+@container finance (min-width:860px) {
+  .report-summary {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@container finance (max-width:859px) {
+  .report-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .report-check {
+    margin-left: 0;
+  }
+  .report-main dd {
+    width: auto;
+    container-type: normal;
+  }
+  .report-main dd .finance-value > span {
+    font-size: inherit;
+  }
+}
+@container finance (max-width:500px) {
+  .report-details .finance-entry,
+  .report-status .finance-entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .report-tabs button {
+    padding: 7px;
+  }
+  .report-plot {
+    grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+    column-gap: 8px;
+  }
+  .report-tabs {
+    gap: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .report-bars span {
+    animation: report-rise 200ms var(--ease);
+    transition:
+      opacity 130ms,
+      transform 180ms var(--ease);
+  }
+  .report-tabs button {
+    transition: color 140ms;
+  }
+  @keyframes report-rise {
+    from {
+      opacity: 0;
+    }
+  }
+}
+.dialog:has(.load-review) {
+  width: min(730px, calc(100vw - 28px));
+}
+.load-review,
+.load-columns {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.load-columns {
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+}
+.load-review .select-trigger {
+  max-width: 100%;
+  min-width: 0;
+}
+.load-review .dialog-description {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.load-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+  padding: 10px var(--list-row-inset);
+  border-bottom: 1px solid var(--line);
+}
+.load-item summary {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.load-item small {
+  flex-basis: 100%;
+  color: var(--muted);
+  line-height: 1.4;
+  padding-inline-start: 23px;
+}
+.load-review [role='alert'] {
+  color: var(--danger, var(--text));
+}
+.load-item .load-columns {
+  margin: 12px 0;
+}
+@media (forced-colors: active) {
+  .report-bars span {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .report-bars [data-loss='true'] {
+    background: CanvasText;
+  }
+}

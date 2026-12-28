@@ -1,0 +1,71 @@
+.pa-home > .pa-chat, .pa-compact > .pa-chat { position: relative; }
+.pa-file-drop {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px;
+  border: 1px dashed var(--icon);
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(5px);
+  text-align: center;
+  color: var(--bright);
+}
+.pf-panel > .pa-file-drop { inset: 60px 10px 10px; border-radius: 18px; }
+.pa-file-drop strong { font-size: 15px; font-weight: 550; }
+.pa-file-drop small { color: var(--muted); font-size: 12px; }
+.pa-attached { display: inline-flex; align-items: center; gap: 4px; color: var(--text); vertical-align: bottom; margin-inline-end: 4px; }
+.pa-attached svg { color: var(--success); }
+@media (prefers-reduced-motion: no-preference) {
+  .pa-file-drop, .pa-composer .pa-attachments li { animation: pa-file-in 160ms ease-out; }
+  .pa-file-drop svg { animation: pa-clip-in 260ms ease-out; }
+}
+@keyframes pa-file-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes pa-clip-in { from { transform: translateY(-5px) rotate(-15deg); } }
+.pa-attachments { min-width: 0; }
+.pa-attachments > small { display: block; margin: .2rem .25rem; color: var(--muted); }
+.pa-attachments ul { display: flex; list-style: none; gap: .35rem; margin: .25rem 0; padding: 0; overflow-x: auto; }
+.pa-attachments li { display: inline-flex; flex: 0 0 auto; align-items: center; max-width: min(18rem, 82%); background: var(--bg); border-radius: 6px; }
+.pa-attachment-file, .pa-attachment-remove { display: inline-flex; align-items: center; justify-content: center; color: var(--text); background: transparent; border: 0; }
+.pa-attachment-file { min-width: 0; gap: .45rem; padding: .35rem .5rem; font-size: .8rem; }
+.pa-attachment-file > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pa-attachment-remove { min-width: 28px; min-height: 32px; color: var(--icon); }
+.pa-attachments button:is(:hover, :focus-visible) { color: var(--bright); }
+.pa-attachments .pa-attachment-image { position: relative; max-width: none; border-radius: 10px; }
+.pa-attachment-image .pa-attachment-file {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: inherit;
+  outline-offset: -2px;
+}
+.pa-attachment-image img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.pa-attachment-image .pa-attachment-remove {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  background: #141519d9;
+  color: white;
+}
+.pa-attachment-image .pa-attachment-remove:is(:hover, :focus-visible) { background: #101114; color: white; }
+@media (hover: hover) and (pointer: fine) {
+  .pa-attachment-image:not(:hover, :has(:focus-visible)) .pa-attachment-remove {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pa-attachment-image .pa-attachment-remove { transition: opacity 120ms, background-color 120ms; }
+}
+.pa-attachment-preview { display: block; margin: 0 auto 1rem; max-width: 100%; max-height: 60vh; object-fit: contain; }
+.pa-attachment-text { overflow: auto; max-height: 55vh; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }

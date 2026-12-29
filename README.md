@@ -2,13 +2,13 @@
 
 # <img src="src-tauri/icons/icon.png" width="40" alt=""> Pulso
 
-Organizá tareas, entregas y cobros en Windows. Tus datos se guardan en tu equipo y podés trabajar sin conexión.
+Organizá tareas, entregas y cobros en Windows. Tus datos se guardan en tu equipo y podés trabajar sin conexión. El asistente es opcional.
 
-[Recorrido · 54 s](docs/portfolio/recorrido.md) · [Probar la demo](#probar-la-demo) · [Compilar](#compilar-para-windows) · [Arquitectura](#arquitectura) · [Pruebas](docs/VERIFICACION.md)
+**[Ver recorrido · 54 s](https://youtu.be/HPqm24mA6Ic)** · [Probar la demo](#probar-la-demo) · [Compilar](#compilar-para-windows) · [Arquitectura](#arquitectura) · [Pruebas](docs/VERIFICACION.md)
 
-[![Inicio con la entrega de Casa Norte en dos días y la checklist del catálogo en Retomar](docs/portfolio/inicio.webp)](docs/portfolio/inicio.webp)
+[![Ver el recorrido en YouTube. Inicio muestra la entrega de Casa Norte en dos días y la checklist del catálogo en Retomar.](docs/portfolio/inicio.webp)](https://youtu.be/HPqm24mA6Ic)
 
-*Inicio de Pulso con datos ficticios. La interfaz está en español y el asistente es opcional.*
+*Recorrido sin audio, con datos ficticios e IA simulada.* [Transcripción y capturas](docs/portfolio/recorrido.md)
 
 ## Del catálogo al cobro
 
@@ -21,6 +21,8 @@ Quedan $25.000 por cobrar. Cuando llegue el pago, registrá la cuota de abril co
 [![Resumen económico de Casa Norte en pesos argentinos con el presupuesto completo cobrado](docs/portfolio/saldo.webp)](docs/portfolio/saldo.webp)
 
 ¿Querés hacer un seguimiento? Desde la lista, pedile a Pulso que agregue una tarea para confirmar la recepción. La [propuesta simulada](docs/portfolio/asistente.webp) muestra la lista de destino y espera tu confirmación.
+
+[Ver la presentación de Pulso · 53 s](https://youtu.be/_21kamB08UQ) · Con música instrumental
 
 ## Arquitectura
 

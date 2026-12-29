@@ -2,13 +2,13 @@
 
 # <img src="src-tauri/icons/icon.png" width="40" alt=""> Pulso
 
-Manage tasks, deadlines and payments on Windows. Your data stays on your computer, and you can work offline.
+Manage tasks, deadlines and payments on Windows. Your data stays on your computer, and you can work offline. The assistant is optional.
 
-[Tour · 54 s](docs/portfolio/tour.md) · [Try the demo](#try-the-demo) · [Build](#build-for-windows) · [Architecture](#architecture) · [Tests](docs/VERIFICACION.md)
+**[Watch the walkthrough · 54s](https://youtu.be/9SKa1s1etp8)** · [Try the demo](#try-the-demo) · [Build](#build-for-windows) · [Architecture](#architecture) · [Tests](docs/VERIFICACION.md)
 
-[![Home shows the Casa Norte delivery in two days and a shortcut to resume the catalog checklist](docs/portfolio/inicio.webp)](docs/portfolio/inicio.webp)
+[![Watch the walkthrough on YouTube. Home shows the Casa Norte delivery in two days and a shortcut to resume the catalog checklist.](docs/portfolio/inicio.webp)](https://youtu.be/9SKa1s1etp8)
 
-*Pulso Home with fictional data. The interface and linked technical guides are in Spanish. The assistant is optional.*
+*Silent walkthrough with English captions, a Spanish interface, fictional data and simulated AI.* [Transcript and screenshots](docs/portfolio/tour.md)
 
 ## From catalog to payment
 
@@ -21,6 +21,8 @@ The client still owes ARS 25,000. When the payment arrives, record the April ins
 [![Casa Norte’s financial summary shows the full budget collected in Argentine pesos](docs/portfolio/saldo.webp)](docs/portfolio/saldo.webp)
 
 Need to follow up? From the checklist, ask Pulso to add a task to confirm receipt. The [simulated proposal](docs/portfolio/asistente.webp) shows the target checklist and waits for your approval.
+
+[Watch the Pulso trailer · 53s](https://youtu.be/9n0zLN4Gx30) · English titles and instrumental music
 
 ## Architecture
 
@@ -62,7 +64,7 @@ The [proposal test](src-tauri/src/pulso_tools/tests.rs) `a_proposal_does_not_cha
 
 </details>
 
-See the [product model](BRIEF.md), [design and motion guidelines](DESIGN.md) and [local test guide](docs/VERIFICACION.md).
+The [product model](BRIEF.md), [design and motion guidelines](DESIGN.md) and [local test guide](docs/VERIFICACION.md) are in Spanish.
 
 ## Try the demo
 
